@@ -1,0 +1,656 @@
+:root {
+  color-scheme: light;
+  --bg: #0f402f;
+  --surface: rgba(247, 252, 248, 0.88);
+  --surface-strong: #fefffb;
+  --line: rgba(9, 56, 37, 0.16);
+  --text: #132018;
+  --muted: #5e6d62;
+  --brand: #0f6b4b;
+  --brand-dark: #093f30;
+  --accent: #ffb703;
+  --accent-strong: #ff7a00;
+  --good: #1e824c;
+  --team-red: #d62828;
+  --field-stripe: rgba(255, 255, 255, 0.08);
+  --shadow: 0 26px 70px rgba(7, 28, 18, 0.2);
+  --radius-xl: 28px;
+  --radius-lg: 22px;
+  --radius-md: 16px;
+  --font-heading: "DIN Condensed", "Avenir Next Condensed", "Trebuchet MS", sans-serif;
+  --font-body: "Avenir Next", "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(255, 183, 3, 0.18), transparent 22%),
+    radial-gradient(circle at top right, rgba(214, 40, 40, 0.16), transparent 24%),
+    linear-gradient(180deg, #12533d 0%, #0b3326 100%);
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent 0, transparent 9.5%, var(--field-stripe) 10%, transparent 10.5%, transparent 19.5%, var(--field-stripe) 20%, transparent 20.5%, transparent 29.5%, var(--field-stripe) 30%, transparent 30.5%, transparent 39.5%, var(--field-stripe) 40%, transparent 40.5%, transparent 49.5%, var(--field-stripe) 50%, transparent 50.5%, transparent 59.5%, var(--field-stripe) 60%, transparent 60.5%, transparent 69.5%, var(--field-stripe) 70%, transparent 70.5%, transparent 79.5%, var(--field-stripe) 80%, transparent 80.5%, transparent 89.5%, var(--field-stripe) 90%, transparent 90.5%, transparent 100%),
+    linear-gradient(180deg, rgba(255,255,255,0.04), transparent 40%, rgba(255,255,255,0.03) 100%);
+  opacity: 0.45;
+}
+
+.stadium-glow {
+  position: fixed;
+  top: -120px;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  filter: blur(12px);
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+.stadium-glow--left {
+  left: -120px;
+  background: radial-gradient(circle, rgba(255, 183, 3, 0.26), transparent 70%);
+}
+
+.stadium-glow--right {
+  right: -120px;
+  background: radial-gradient(circle, rgba(214, 40, 40, 0.22), transparent 72%);
+}
+
+.football {
+  position: fixed;
+  width: 110px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.9;
+  background:
+    radial-gradient(circle at center, #ffffff 0 32%, transparent 33%),
+    radial-gradient(circle at 50% 18%, #1a1a1a 0 10%, transparent 11%),
+    radial-gradient(circle at 21% 38%, #1a1a1a 0 9%, transparent 10%),
+    radial-gradient(circle at 79% 38%, #1a1a1a 0 9%, transparent 10%),
+    radial-gradient(circle at 33% 74%, #1a1a1a 0 9%, transparent 10%),
+    radial-gradient(circle at 67% 74%, #1a1a1a 0 9%, transparent 10%),
+    radial-gradient(circle at center, rgba(255,255,255,0.98) 0 62%, rgba(220,228,223,0.98) 63%, rgba(255,255,255,0.98) 72%, transparent 73%);
+  box-shadow: 0 18px 36px rgba(7, 28, 18, 0.2);
+  filter: blur(0.2px);
+}
+
+.football::after {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  border: 2px solid rgba(9, 63, 48, 0.08);
+}
+
+.football--top {
+  top: 130px;
+  right: 42px;
+  transform: rotate(-14deg);
+}
+
+.football--mid {
+  top: 48%;
+  left: 22px;
+  width: 88px;
+  opacity: 0.62;
+  transform: rotate(18deg);
+}
+
+.football--bottom {
+  right: 68px;
+  bottom: 42px;
+  width: 96px;
+  opacity: 0.7;
+  transform: rotate(-24deg);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.page-shell {
+  width: min(1180px, calc(100% - 24px));
+  margin: 0 auto;
+  padding: 24px 0 40px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero,
+.panel,
+.stepper,
+.card,
+.schedule-card,
+.summary-card {
+  backdrop-filter: blur(18px);
+}
+
+.hero {
+  padding: 24px;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(circle at top right, rgba(255, 183, 3, 0.18), transparent 24%),
+    linear-gradient(145deg, rgba(251, 255, 252, 0.95), rgba(231, 243, 236, 0.86));
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  right: -40px;
+  bottom: -50px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at center, rgba(255,255,255,0.9) 0 18%, rgba(9,63,48,0.12) 19%, rgba(9,63,48,0.12) 24%, transparent 25%),
+    radial-gradient(circle at center, rgba(214,40,40,0.18), transparent 66%);
+  opacity: 0.9;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: auto auto -26px 46%;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at center, #ffffff 0 31%, transparent 32%),
+    radial-gradient(circle at 50% 18%, #1d1d1d 0 9%, transparent 10%),
+    radial-gradient(circle at 22% 40%, #1d1d1d 0 8%, transparent 9%),
+    radial-gradient(circle at 78% 40%, #1d1d1d 0 8%, transparent 9%),
+    radial-gradient(circle at 35% 74%, #1d1d1d 0 8%, transparent 9%),
+    radial-gradient(circle at 65% 74%, #1d1d1d 0 8%, transparent 9%),
+    radial-gradient(circle at center, rgba(255,255,255,0.95) 0 61%, rgba(9,63,48,0.12) 62%, rgba(255,255,255,0.92) 72%, transparent 73%);
+  opacity: 0.36;
+  transform: rotate(-18deg);
+}
+
+.hero__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.hero__badge,
+.step-badge,
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(15, 107, 75, 0.1);
+  border: 1px solid rgba(15, 107, 75, 0.2);
+  color: var(--brand-dark);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.hero__sports {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: #fffef8;
+  background: linear-gradient(135deg, var(--team-red), var(--accent-strong));
+  box-shadow: 0 14px 24px rgba(214, 40, 40, 0.18);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.hero h1,
+.section-title,
+.schedule-card h3,
+.summary-card h3 {
+  font-family: var(--font-heading);
+  letter-spacing: 0.01em;
+}
+
+.hero h1 {
+  margin: 14px 0 10px;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 0.98;
+  max-width: 12ch;
+  color: #0f2b1f;
+}
+
+.hero__lead,
+.section-copy,
+.field__hint,
+.muted,
+.empty-state,
+.team-list__meta {
+  color: var(--muted);
+}
+
+.hero__lead,
+.section-copy {
+  max-width: 60ch;
+  line-height: 1.6;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.stepper,
+.panel {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.16), transparent 20%),
+    var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.stepper {
+  padding: 18px;
+  align-self: start;
+  position: sticky;
+  top: 18px;
+}
+
+.panel {
+  padding: 24px;
+}
+
+.stepper__item {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 18px;
+  padding: 14px;
+  cursor: pointer;
+  transition: 180ms ease;
+}
+
+.stepper__item:hover {
+  background: rgba(15, 107, 75, 0.08);
+}
+
+.stepper__item.is-active {
+  background: linear-gradient(135deg, rgba(15, 107, 75, 0.14), rgba(255, 183, 3, 0.12));
+  border-color: rgba(15, 107, 75, 0.18);
+}
+
+.stepper__label {
+  display: block;
+  margin-top: 8px;
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.stepper__copy {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  line-height: 1.45;
+  font-size: 0.94rem;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.section-title {
+  margin: 12px 0 8px;
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  line-height: 1.04;
+}
+
+.cards,
+.fields,
+.schedule-grid,
+.summary-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.cards {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.card,
+.schedule-card,
+.summary-card {
+  padding: 18px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.92), rgba(242, 249, 245, 0.8));
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+}
+
+.field label,
+.toggle-card__title,
+.list-head h3 {
+  font-weight: 700;
+}
+
+.field input,
+.field select,
+.field textarea {
+  min-height: 50px;
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid rgba(15, 107, 75, 0.14);
+  background: rgba(255, 255, 255, 0.94);
+  padding: 12px 14px;
+  color: var(--text);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: 2px solid rgba(255, 183, 3, 0.34);
+  border-color: rgba(15, 107, 75, 0.4);
+}
+
+.field textarea {
+  min-height: 240px;
+  resize: vertical;
+}
+
+.toggle-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.toggle-card {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.88), rgba(237, 247, 241, 0.82));
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+}
+
+.toggle input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--brand);
+}
+
+.mode-slider {
+  display: grid;
+  gap: 10px;
+}
+
+.mode-slider__option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(15, 107, 75, 0.14);
+  background: rgba(255, 255, 255, 0.88);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.mode-slider__option input {
+  margin: 0;
+  accent-color: var(--brand);
+}
+
+.mode-slider__option span {
+  font-weight: 700;
+}
+
+.mode-slider__option::after {
+  content: "";
+  position: absolute;
+  right: -14px;
+  top: -14px;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at center, rgba(255,255,255,0.94) 0 28%, transparent 29%),
+    radial-gradient(circle at 50% 18%, rgba(17,17,17,0.78) 0 9%, transparent 10%),
+    radial-gradient(circle at 22% 40%, rgba(17,17,17,0.78) 0 8%, transparent 9%),
+    radial-gradient(circle at 78% 40%, rgba(17,17,17,0.78) 0 8%, transparent 9%),
+    radial-gradient(circle at 35% 74%, rgba(17,17,17,0.78) 0 8%, transparent 9%),
+    radial-gradient(circle at 65% 74%, rgba(17,17,17,0.78) 0 8%, transparent 9%),
+    radial-gradient(circle at center, rgba(255,255,255,0.9) 0 62%, rgba(9,63,48,0.08) 63%, transparent 72%);
+  opacity: 0.5;
+}
+
+.list-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 18px;
+}
+
+.name-counter {
+  font-weight: 700;
+}
+
+.name-preview,
+.schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.name-preview td,
+.name-preview th,
+.schedule-table td,
+.schedule-table th {
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(63, 57, 48, 0.1);
+  text-align: left;
+  vertical-align: top;
+}
+
+.name-preview th,
+.schedule-table th {
+  color: var(--brand-dark);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: rgba(15, 107, 75, 0.06);
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.button {
+  min-height: 50px;
+  border: 0;
+  border-radius: 999px;
+  padding: 0 22px;
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+}
+
+.button--primary {
+  background: linear-gradient(135deg, var(--team-red), var(--accent-strong));
+  color: #fffefc;
+  box-shadow: 0 16px 30px rgba(214, 40, 40, 0.24);
+}
+
+.button--secondary {
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+
+.message {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(240, 180, 41, 0.12);
+  border: 1px solid rgba(240, 180, 41, 0.28);
+}
+
+.message.is-success {
+  background: rgba(30, 130, 76, 0.12);
+  border-color: rgba(30, 130, 76, 0.22);
+}
+
+.schedule-grid,
+.summary-grid {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.summary-card h3 {
+  color: var(--team-red);
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  margin-bottom: 6px;
+}
+
+.round-block {
+  margin-top: 20px;
+}
+
+.round-block h3 {
+  margin-bottom: 10px;
+  color: var(--brand-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.match-card {
+  padding: 14px;
+  border-radius: 16px;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,0.92), rgba(236, 246, 241, 0.82));
+  border: 1px solid rgba(15, 107, 75, 0.12);
+  box-shadow: 0 10px 24px rgba(9, 63, 48, 0.08);
+}
+
+.match-card + .match-card {
+  margin-top: 12px;
+}
+
+.team-list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+
+.footer-note {
+  margin-top: 24px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+@media (max-width: 980px) {
+  .app-shell,
+  .list-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .stepper {
+    position: static;
+  }
+}
+
+@media (max-width: 720px) {
+  .page-shell {
+    width: min(100% - 16px, 1180px);
+    padding-top: 16px;
+  }
+
+  .panel,
+  .hero,
+  .stepper {
+    padding: 18px;
+  }
+
+  .field-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-head {
+    flex-direction: column;
+  }
+
+  .hero__meta {
+    align-items: flex-start;
+  }
+
+  .football--top,
+  .football--bottom {
+    width: 76px;
+  }
+
+  .football--mid {
+    width: 64px;
+    left: -8px;
+  }
+
+  .actions {
+    flex-direction: column-reverse;
+  }
+
+  .button {
+    width: 100%;
+  }
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Turneringsprogram</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="stadium-glow stadium-glow--left" aria-hidden="true"></div>
+    <div class="stadium-glow stadium-glow--right" aria-hidden="true"></div>
+    <div class="football football--top" aria-hidden="true"></div>
+    <div class="football football--mid" aria-hidden="true"></div>
+    <div class="football football--bottom" aria-hidden="true"></div>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero__meta">
+          <div class="hero__badge">Turneringsprogram · Beta-Test 1.0</div>
+          <div class="hero__sports">Handbold · Fodbold · Cup</div>
+        </div>
+        <h1>Planlaeg en turnering trin for trin</h1>
+        <p class="hero__lead">
+          Saet regler, tilfoej op til 50 navne, og byg en turneringsplan der tager hoejde
+          for hold, spillere og kampstruktur.
+        </p>
+      </header>
+
+      <main class="app-shell">
+        <aside class="stepper" id="stepper"></aside>
+        <section class="panel">
+          <div id="app"></div>
+          <div class="actions">
+            <button class="button button--secondary" id="prev-button" type="button">Tilbage</button>
+            <button class="button button--primary" id="next-button" type="button">Videre</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
