@@ -13,7 +13,7 @@ const steps = [
   {
     id: 2,
     label: "Navne",
-    copy: "Tilfoej holdnavne eller spillernavne afhængigt af opsaetningen.",
+    copy: "Tilføj holdnavne eller spillernavne afhængigt af opsætningen.",
   },
   {
     id: 3,
@@ -121,22 +121,22 @@ function validateEntries(entries) {
       ok: false,
       message:
         state.rules.assignmentMode === "locked"
-          ? "Tilfoej mindst 2 holdnavne, foer turneringsplanen kan bygges."
-          : "Tilfoej mindst 2 spillere, foer turneringsplanen kan bygges.",
+          ? "Tilføj mindst 2 holdnavne, før turneringsplanen kan bygges."
+          : "Tilføj mindst 2 spillere, før turneringsplanen kan bygges.",
     };
   }
 
   if (entries.length > 50) {
     return {
       ok: false,
-      message: "Der kan hoejst vaere 50 navne med i denne version.",
+      message: "Der kan højst være 50 navne med i denne version.",
     };
   }
 
   if (state.rules.assignmentMode === "locked" && entries.length !== state.rules.teamCount) {
     return {
       ok: false,
-      message: `Du har valgt ${state.rules.teamCount} hold, saa listen skal indeholde praecis ${state.rules.teamCount} holdnavne.`,
+      message: `Du har valgt ${state.rules.teamCount} hold, så listen skal indeholde præcis ${state.rules.teamCount} holdnavne.`,
     };
   }
 
@@ -585,33 +585,33 @@ function renderStep() {
       <section>
         <div class="section-head">
           <div>
-            <div class="pill">Fokus: hurtig opsaetning</div>
-            <h2 class="section-title">Velkommen til den foerste webversion</h2>
+            <div class="pill">Fokus: hurtig opsætning</div>
+            <h2 class="section-title">Velkommen til den første webversion</h2>
             <p class="section-copy">
-              Denne prototype er bygget til at give dig et konkret udgangspunkt. Du vaelger
-              reglerne, udfylder navne og faar derefter en turneringsplan med runder, baner
-              og hvilke hold der moeder hinanden.
+              Denne prototype er bygget til at give dig et konkret udgangspunkt. Du vælger
+              reglerne, udfylder navne og får derefter en turneringsplan med runder, baner
+              og hvilke hold der møder hinanden.
             </p>
           </div>
         </div>
 
         <div class="cards">
           <article class="card">
-            <h3>1. Vaelg regler</h3>
-            <p>Alle kendte regler er taendt som standard, saa vi kan justere dem bagefter.</p>
+            <h3>1. Vælg regler</h3>
+            <p>Alle kendte regler er tændt som standard, så vi kan justere dem bagefter.</p>
           </article>
           <article class="card">
-            <h3>2. Tilfoej navne</h3>
-            <p>Du kan tilfoeje op til 50 spillere. Generatoren fordeler dem saa jaevnt som muligt.</p>
+            <h3>2. Tilføj navne</h3>
+            <p>Du kan tilføje op til 50 spillere. Generatoren fordeler dem så jævnt som muligt.</p>
           </article>
           <article class="card">
             <h3>3. Generer planen</h3>
-            <p>Ved laaste hold bevares holdene. Ved miks laves nye hold med mest mulig variation.</p>
+            <p>Ved låste hold bevares holdene. Ved miks laves nye hold med mest mulig variation.</p>
           </article>
         </div>
 
         <div class="message is-success">
-          Jeg har antaget, at turneringen i denne foerste version bestaar af kampe mellem to hold ad gangen.
+          Jeg har antaget, at turneringen i denne første version består af kampe mellem to hold ad gangen.
         </div>
       </section>
     `;
@@ -650,7 +650,7 @@ function renderStep() {
             <h2 class="section-title">Regler og turneringsformat</h2>
             <p class="section-copy">
               Her bestemmer du rammerne. Alle regler starter som aktive, men vi holder dem
-              redigerbare, saa vi let kan slaa dem fra senere.
+              redigerbare, så vi let kan slå dem fra senere.
             </p>
           </div>
         </div>
@@ -668,7 +668,7 @@ function renderStep() {
                 <span>Hold</span>
               </label>
             </div>
-            <div class="field__hint">Vaelg enten spillerblandinger eller hold. Kun en af delene kan vaere aktiv.</div>
+            <div class="field__hint">Vælg enten spillerblandinger eller hold. Kun en af delene kan være aktiv.</div>
           </article>
         </div>
 
@@ -689,22 +689,22 @@ function renderStep() {
               <div class="field">
                 <label for="playersPerTeam">Spillere pr. hold</label>
                 <input id="playersPerTeam" name="playersPerTeam" type="number" min="1" max="25" />
-                <div class="field__hint">Hvis spillerantallet ikke gaar op, fordeles spillerne saa jaevnt som muligt.</div>
+                <div class="field__hint">Hvis spillerantallet ikke går op, fordeles spillerne så jævnt som muligt.</div>
               </div>
             `}
           <div class="field">
             <label for="roundCount">Antal runder</label>
             <input id="roundCount" name="roundCount" type="number" min="1" max="200" />
-            <div class="field__hint">Hver runde opretter saa mange baner som muligt ud fra holdene.</div>
+            <div class="field__hint">Hver runde opretter så mange baner som muligt ud fra holdene.</div>
           </div>
           ${timingFields}
         </div>
 
         <div class="toggle-grid">
           <article class="toggle-card">
-            <div class="toggle-card__title">Fordeling ved for faa spillere</div>
+            <div class="toggle-card__title">Fordeling ved for få spillere</div>
             <div class="field__hint">
-              Eksempel: 18 spillere, 4 hold og 5 oensket pr. hold giver 2 hold med 5 og 2 hold med 4.
+              Eksempel: 18 spillere, 4 hold og 5 ønsket pr. hold giver 2 hold med 5 og 2 hold med 4.
             </div>
           </article>
         </div>
@@ -726,7 +726,7 @@ function renderStep() {
             <div class="pill">Side 3</div>
             <h2 class="section-title">${isLockedMode ? "Holdnavne" : "Spillernavne"}</h2>
             <p class="section-copy">
-              Indsaet et navn pr. linje. I denne version tager systemet de foerste 50 navne med.
+              Indsæt et navn pr. linje. I denne version tager systemet de første 50 navne med.
             </p>
           </div>
           <div class="name-counter" id="name-counter">${entries.length} / 50 navne</div>
@@ -742,8 +742,8 @@ function renderStep() {
               <div class="field__hint">
                 ${
                   isLockedMode
-                    ? `Du skal indtaste praecis ${state.rules.teamCount} holdnavne i hold-tilstand.`
-                    : "Du kan godt have faerre spillere end det oenskede maksimum. Holdene bliver fordelt saa jaevnt som muligt."
+                    ? `Du skal indtaste præcis ${state.rules.teamCount} holdnavne i hold-tilstand.`
+                    : "Du kan godt have færre spillere end det ønskede maksimum. Holdene bliver fordelt så jævnt som muligt."
                 }
               </div>
             </div>
@@ -751,7 +751,7 @@ function renderStep() {
 
           <aside class="summary-card" id="entries-preview-panel">
             <div class="list-head">
-              <h3>Forhaandsvisning</h3>
+              <h3>Forhåndsvisning</h3>
             </div>
             ${renderEntriesPreview(entries)}
           </aside>
@@ -830,7 +830,7 @@ function syncRuleFields() {
 
 function renderEntriesPreview(entries) {
   if (!entries.length) {
-    return `<p class="empty-state">Navnene vises her, saa snart du begynder at skrive.</p>`;
+    return `<p class="empty-state">Navnene vises her, så snart du begynder at skrive.</p>`;
   }
 
   return `
@@ -870,7 +870,7 @@ function refreshEntriesPreview() {
   if (panel) {
     panel.innerHTML = `
       <div class="list-head">
-        <h3>Forhaandsvisning</h3>
+        <h3>Forhåndsvisning</h3>
       </div>
       ${renderEntriesPreview(entries)}
     `;
@@ -936,7 +936,7 @@ function renderTournament(tournament) {
           </article>
           <article class="summary-card">
             <h3>${tournament.summary.isCompleteRoundRobin ? "Ja" : "Nej"}</h3>
-            <p>alle hold naar at moede hinanden</p>
+            <p>alle hold når at møde hinanden</p>
           </article>
         </div>
       `
@@ -1006,7 +1006,7 @@ function renderTournament(tournament) {
                   <th>Runde</th>
                   <th>Tid</th>
                   <th>Bane</th>
-                  <th>Opgoer</th>
+                  <th>Opgør</th>
                 </tr>
               </thead>
               <tbody>
@@ -1065,7 +1065,7 @@ function renderTournament(tournament) {
                   ? `
                     <article class="match-card">
                       <strong>Kamp ${match.matchNumber}</strong> · Bane ${match.court}${round.startTime ? ` · ${round.startTime}` : ""}<br />
-                      ${match.teamA} moeder ${match.teamB}
+                      ${match.teamA} møder ${match.teamB}
                     </article>
                   `
                   : `
@@ -1089,14 +1089,14 @@ function renderTournament(tournament) {
       ? `
         <p class="footer-note">
           Planen bruger faste hold og round-robin som standard. Hvis antallet af valgte runder er lavere end
-          det fulde round-robin-format, afkortes planen, og saa naar ikke alle hold at moede hinanden.
+          det fulde round-robin-format, afkortes planen, og så når ikke alle hold at møde hinanden.
         </p>
       `
       : `
         <p class="footer-note">
-          I blandet-spiller-tilstand bygges nye hold i hver runde med fokus paa mest mulig variation.
-          Den samme spiller kan ikke placeres paa to hold i samme runde, og generatoren forsoeger at
-          undgaa gentagne makkerpar saa laenge som muligt.
+          I blandet-spiller-tilstand bygges nye hold i hver runde med fokus på mest mulig variation.
+          Den samme spiller kan ikke placeres på to hold i samme runde, og generatoren forsøger at
+          undgå gentagne makkerpar så længe som muligt.
         </p>
       `;
 
